@@ -1,17 +1,11 @@
 import { useEffect } from 'react';
 import { Button } from 'react-bootstrap';
 
-export const SearchForm = ({ keyword, setKeyword, onFocusClick, onResetClick }, searchInputRef) => {
-  useEffect(() => {
-    if (searchInputRef && searchInputRef.current) {
-      onFocusClick();
-    }
-  }, [searchInputRef]);
-
+export const SearchForm = ({ keyword, setKeyword, handleFocusSearch, handleResetSearch, ref }) => {
   return (
     <div className="d-flex gap-2">
       <input
-        ref={searchInputRef}
+        ref={ref}
         type="text"
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
@@ -20,18 +14,18 @@ export const SearchForm = ({ keyword, setKeyword, onFocusClick, onResetClick }, 
         style={{ borderRadius: '8px', border: '1px solid #CBD1DC' }}
       />
       <Button
-        variant="outline-secondary"
+        variant="outline-dark"
         className="text-nowrap px-3"
         style={{ borderRadius: '8px' }}
-        onClick={onFocusClick}
+        onClick={handleFocusSearch}
       >
         검색창으로 이동
       </Button>
       <Button
-        variant="outline-secondary"
+        variant="outline-dark"
         className="text-nowrap px-3"
         style={{ borderRadius: '8px' }}
-        onClick={onResetClick}
+        onClick={handleResetSearch}
       >
         초기화
       </Button>

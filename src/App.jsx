@@ -11,7 +11,7 @@ import './App.css';
 function App() {
   const [items, setItems] = useState(initialData);
   const [keyword, setKeyword] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [category, setCategory] = useState('all');
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [favoriteOnly, setFavoriteOnly] = useState(false);
 
@@ -24,40 +24,42 @@ function App() {
       /**검색 조건 */
       const matchesSearch = item.title.toLowerCase().includes(keyword.toLowerCase());
       /**카테고리 조건 */
-      const matchesCategory =
-        selectedCategory === 'all' || item.category === selectedCategory || item.level === selectedCategory;
-        /**즐겨찾기 조건 */
-        const matchesFavorite = !favoriteOnly || favoriteIds.includes(item.id);
-        return matchesSearch && matchesCategory && matchesFavorite;
-      });
-    }, [items, keyword, selectedCategory, favoriteOnly, favoriteIds]);
-    
-    const summary = useMemo(() => {
-      return {
+      const matchesCategory = category === 'all' || item.category === category || item.level === category;
+      /**즐겨찾기 조건 */
+      const matchesFavorite = !favoriteOnly || favoriteIds.includes(item.id);
+      return matchesSearch && matchesCategory && matchesFavorite;
+    });
+  }, [items, keyword, category, favoriteOnly, favoriteIds]);
+
+  const summary = useMemo(() => {
+    return {
       total: items.length,
       visible: filteredData.length,
       favorite: favoriteIds.length,
     };
   }, [items, filteredData, favoriteIds]);
-  
+
   const categories = useMemo(() => {
     const categoriesExceptAll = items.map((item) => item.category);
     const levelsExceptAll = items.map((item) => item.level);
     return ['all', ...new Set([...categoriesExceptAll, ...levelsExceptAll])];
   }, [items]);
-  
+
   const levels = useMemo(() => {
     const levelsExceptAll = items.map((item) => item.level);
     return ['all', ...new Set(levelsExceptAll)];
   }, [items]);
-  
+
   const handleFocusSearch = () => {
-    if (searchInputRef && searchInputRef.current) searchInputRef.current.focus();
+    if (searchInputRef && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
   };
+  useEffect(handleFocusSearch, []);
 
   const handleResetSearch = useCallback(() => {
     setKeyword('');
-    setSelectedCategory('all');
+    setCategory('all');
     setFavoriteOnly(false);
     if (searchInputRef.current) {
       searchInputRef.current.focus();
@@ -81,30 +83,26 @@ function App() {
 
         <div className="d-flex flex-column gap-4">
           {/* 1. 검색 영역 */}
-          <div>
-            <h5 className="fw-bold mb-2">검색</h5>
+          <div className="mb-5">
+            <h5 className="fw-bold mb-3">검색</h5>
             <SearchForm
               ref={searchInputRef}
               keyword={keyword}
               setKeyword={setKeyword}
-              onFocusClick={handleFocusSearch}
-              onResetClick={handleResetSearch}
+              handleFocusSearch={handleFocusSearch}
+              handleResetSearch={handleResetSearch}
             />
           </div>
 
           {/* 2. 카테고리 필터 영역 */}
           <div>
-            <h5 className="fw-bold mb-2">카테고리 필터</h5>
-            <CategoryFilter
-              categories={categories}
-              selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
-            />
+            <h5 className="fw-bold mb-3">카테고리 필터</h5>
+            <CategoryFilter categories={categories} selectedCategory={category} setSelectedCategory={setCategory} />
           </div>
 
           {/* 3. 즐겨찾기 필터 버튼 */}
           <div>
-            <Button variant="outline-dark" className="hover-btn" onClick={() => setFavoriteOnly((prev) => !prev)}>
+            <Button variant="outline-dark" className="hover-btn py-2" onClick={() => setFavoriteOnly((prev) => !prev)}>
               {favoriteOnly ? '전체 항목 보기' : '즐겨찾기만 보기'}
             </Button>
           </div>
@@ -113,9 +111,8 @@ function App() {
           <StudySummary summary={summary} renderCount={renderCount.current} />
 
           {/* 5. 학습 목록 영역 */}
-          <div className="mt-2">
+          <div className="mt-5">
             <h5 className="fw-bold mb-3">학습 목록</h5>
-            <hr className="mb-4" style={{ borderColor: '#DFE3EA' }} />
             <StudyList items={filteredData} favoriteIds={favoriteIds} handleToggleFavorite={handleToggleFavorite} />
           </div>
         </div>

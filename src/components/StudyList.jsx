@@ -12,7 +12,7 @@ export default function StudyList({ items, favoriteIds, handleToggleFavorite }) 
           key={item.id}
           item={item}
           isFavorite={favoriteIds.includes(item.id)}
-          handleToggleFavorite={handleToggleFavorite}
+          onToggleFavorite={handleToggleFavorite}
         />
       ))}
     </div>

@@ -11,7 +11,7 @@ export default function CategoryFilter({ categories, selectedCategory, setSelect
             key={category}
             variant={isSelected ? 'primary' : 'outline-secondary'}
             className="px-3 py-2 hover-btn"
-            style={{ borderRadius: '8px', textTransform: 'lowercase', fontSize: '0.95rem' }}
+            style={{ borderRadius: '8px', textTransform: 'lowercase' }}
             onClick={() => setSelectedCategory(category)}
           >
             {category === 'all' ? '전체' : category}
