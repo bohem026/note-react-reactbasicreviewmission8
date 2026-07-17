@@ -1,0 +1,8 @@
+body{
+  background: #F5F7FB;
+}
+
+.hover-btn:hover {
+  background-color: #F0F2FF;
+  color: #000;
+}
