@@ -1,29 +1,28 @@
-import React, { useEffect, forwardRef } from 'react';
+import { useEffect } from 'react';
 import { Button } from 'react-bootstrap';
 
-const SearchForm = forwardRef(({ searchTerm, setSearchTerm, onFocusClick, onResetClick }, ref) => {
-  // 최초 진입 시 자동 포커스 기능
+export const SearchForm = ({ keyword, setKeyword, onFocusClick, onResetClick }, searchInputRef) => {
   useEffect(() => {
-    if (ref && ref.current) {
-      ref.current.focus();
+    if (searchInputRef && searchInputRef.current) {
+      onFocusClick();
     }
-  }, [ref]);
+  }, [searchInputRef]);
 
   return (
     <div className="d-flex gap-2">
       <input
-        ref={ref}
+        ref={searchInputRef}
         type="text"
+        value={keyword}
+        onChange={(e) => setKeyword(e.target.value)}
         placeholder="학습 항목 검색"
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
         className="form-control py-2 px-3"
-        style={{ borderRadius: '8px', border: '1px solid #ced4da' }}
+        style={{ borderRadius: '8px', border: '1px solid #CBD1DC' }}
       />
       <Button
         variant="outline-secondary"
         className="text-nowrap px-3"
-        style={{ borderRadius: '8px', fontSize: '0.95rem' }}
+        style={{ borderRadius: '8px' }}
         onClick={onFocusClick}
       >
         검색창으로 이동
@@ -31,15 +30,11 @@ const SearchForm = forwardRef(({ searchTerm, setSearchTerm, onFocusClick, onRese
       <Button
         variant="outline-secondary"
         className="text-nowrap px-3"
-        style={{ borderRadius: '8px', fontSize: '0.95rem' }}
+        style={{ borderRadius: '8px' }}
         onClick={onResetClick}
       >
         초기화
       </Button>
     </div>
   );
-});
-
-SearchForm.displayName = 'SearchForm';
-
-export default SearchForm;
+};
